@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Something Went Wrong{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="empty-state">
+      <p class="eyebrow">Error 500</p>
+      <h1>Something went wrong on our side</h1>
+      <p>
+        The request could not be completed. Please try again. If the problem
+        continues, check the server log in the terminal for details.
+      </p>
+      <div class="empty-actions">
+        <a class="btn btn--primary" href="{{ url_for('home') }}">Back to home</a>
+        <a class="btn btn--ghost" href="{{ url_for('register_ewaste') }}">Register e-waste</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

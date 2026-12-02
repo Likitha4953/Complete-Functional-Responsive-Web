@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Track Request{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Step 3 of 3</p>
+    <h1>Track a pickup request</h1>
+    <p class="page-lead">
+      Enter the request ID you received after submitting a pickup request,
+      for example <code>ECO-2026-8K3FA</code>.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <form class="card track-form" method="get" action="{{ url_for('track_request') }}" role="search">
+      <div class="field">
+        <label for="code">Request ID</label>
+        <input type="text" id="code" name="code" value="{{ code }}"
+               placeholder="ECO-2026-XXXXX" maxlength="20"
+               autocomplete="off" spellcheck="false"
+               inputmode="text" class="code-input">
+      </div>
+      <button class="btn btn--primary" type="submit">Track request</button>
+    </form>
+
+    {% if is_new and pickup %}
+      <div class="notice notice--success">
+        <strong>Request submitted successfully.</strong>
+        Your request ID is <code>{{ pickup.request_code }}</code>. Use it any
+        time to check the status of this collection.
+      </div>
+    {% endif %}
+
+    {% if not_found %}
+      <div class="empty-state">
+        <h2>No request found for &ldquo;{{ code }}&rdquo;</h2>
+        <p>
+          Check the ID for typos. Request IDs look like
+          <code>ECO-2026-8K3FA</code> and are not case sensitive.
+        </p>
+        <a class="btn btn--ghost" href="{{ url_for('request_pickup') }}">Request a pickup</a>
+      </div>
+    {% elif pickup %}
+      <div class="track-result">
+        <article class="card track-card">
+          <header class="track-head">
+            <div>
+              <p class="track-code-label">Request ID</p>
+              <h2 class="track-code">{{ pickup.request_code }}</h2>
+            </div>
+            <span class="badge badge--{{ pickup.status|lower }}">{{ pickup.status }}</span>
+          </header>
+
+          <div class="status-steps" role="group" aria-label="Request status: {{ pickup.status }}">
+            <div class="status-progress" aria-hidden="true">
+              <span style="width: {{ progress }}%"></span>
+            </div>
+            <ol class="status-list">
+              {% for step in steps %}
+                <li class="status-step status-step--{{ step.state }}">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="status-name">{{ step.name }}</span>
+                </li>
+              {% endfor %}
+            </ol>
+          </div>
+
+          <dl class="detail-grid">
+            <div>
+              <dt>Device</dt>
+              <dd>{{ pickup.device_name }}</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>{{ pickup.category }}</dd>
+            </div>
+            <div>
+              <dt>Quantity</dt>
+              <dd>{{ pickup.quantity }}</dd>
+            </div>
+            <div>
+              <dt>Registered by</dt>
+              <dd>{{ pickup.owner }}</dd>
+            </div>
+            <div>
+              <dt>Pickup location</dt>
+              <dd>{{ pickup.pickup_location }}</dd>
+            </div>
+            <div>
+              <dt>Preferred date</dt>
+              <dd>{{ pickup.preferred_date or 'No preference given' }}</dd>
+            </div>
+            <div>
+              <dt>Requested on</dt>
+              <dd>{{ pickup.created_at|datefmt }}</dd>
+            </div>
+            <div>
+              <dt>Last update</dt>
+              <dd>{{ pickup.updated_at|datefmt }}</dd>
+            </div>
+          </dl>
+
+          {% if pickup.notes %}
+            <div class="track-notes">
+              <h3>Your notes</h3>
+              <p>{{ pickup.notes }}</p>
+            </div>
+          {% endif %}
+        </article>
+
+        <aside class="track-aside">
+          <div class="card aside-card">
+            <h2>Collection centre</h2>
+            {% if centre %}
+              <p class="aside-strong">{{ centre.name }}</p>
+              <p class="aside-small">{{ centre.address }}</p>
+              <p class="aside-small">{{ centre.contact_number }}</p>
+              <p class="aside-small">{{ centre.opening_hours }}</p>
+              <span class="badge badge--demo">Demo data</span>
+            {% else %}
+              <p class="aside-small">
+                No centre selected yet. The administrator will assign one while
+                approving the request.
+              </p>
+            {% endif %}
+          </div>
+
+          <div class="card aside-card aside-card--muted">
+            <h2>Status meanings</h2>
+            <ul class="mini-list">
+              <li><strong>Pending</strong><span>Waiting for admin review.</span></li>
+              <li><strong>Approved</strong><span>Scheduled for handover or pickup.</span></li>
+              <li><strong>Collected</strong><span>Received by the centre.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

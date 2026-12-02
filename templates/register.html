@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Register E-Waste{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Step 1 of 3</p>
+    <h1>Register your e-waste</h1>
+    <p class="page-lead">
+      Record what you are disposing of. Each entry is saved to the EcoTrack
+      database, and you can request a pickup straight afterwards.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container form-layout">
+    <form class="card form-card" method="post" action="{{ url_for('register_ewaste') }}" novalidate data-validate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" value="{{ form.name }}"
+                 placeholder="e.g. Aarav Sharma" maxlength="80" required
+                 autocomplete="name" aria-describedby="name-error"
+                 class="{{ 'is-invalid' if errors.name else '' }}">
+          <p class="field-error" id="name-error" data-error-for="name">{{ errors.name or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" value="{{ form.email }}"
+                 placeholder="you@example.com" maxlength="120" required
+                 autocomplete="email" aria-describedby="email-error"
+                 class="{{ 'is-invalid' if errors.email else '' }}">
+          <p class="field-hint">Used only to link your entries and requests.</p>
+          <p class="field-error" id="email-error" data-error-for="email">{{ errors.email or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="device_name">Device name</label>
+          <input type="text" id="device_name" name="device_name" value="{{ form.device_name }}"
+                 placeholder="e.g. Redmi Note 9, Dell Vostro 15" maxlength="80" required
+                 aria-describedby="device_name-error"
+                 class="{{ 'is-invalid' if errors.device_name else '' }}">
+          <p class="field-error" id="device_name-error" data-error-for="device_name">{{ errors.device_name or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="category_id">E-waste category</label>
+          <select id="category_id" name="category_id" required aria-describedby="category_id-error"
+                  class="{{ 'is-invalid' if errors.category_id else '' }}">
+            <option value="">Select a category</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}"
+                {{ 'selected' if form.category_id == category.id|string else '' }}>
+                {{ category.name }}
+              </option>
+            {% endfor %}
+          </select>
+          <p class="field-error" id="category_id-error" data-error-for="category_id">{{ errors.category_id or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" value="{{ form.quantity }}"
+                 min="1" max="100" step="1" required aria-describedby="quantity-error"
+                 class="{{ 'is-invalid' if errors.quantity else '' }}">
+          <p class="field-hint">Number of devices you are handing over (1-100).</p>
+          <p class="field-error" id="quantity-error" data-error-for="quantity">{{ errors.quantity or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="pickup_location">Pickup location</label>
+          <input type="text" id="pickup_location" name="pickup_location" value="{{ form.pickup_location }}"
+                 placeholder="Building, street, city and PIN code" maxlength="200" required
+                 aria-describedby="pickup_location-error"
+                 class="{{ 'is-invalid' if errors.pickup_location else '' }}">
+          <p class="field-error" id="pickup_location-error" data-error-for="pickup_location">{{ errors.pickup_location or '' }}</p>
+        </div>
+
+        <div class="field field--full">
+          <label for="description">Additional description <span class="optional">(optional)</span></label>
+          <textarea id="description" name="description" rows="4" maxlength="400"
+                    placeholder="Condition of the device, missing parts, accessories included, access instructions..."
+                    aria-describedby="description-error"
+                    class="{{ 'is-invalid' if errors.description else '' }}">{{ form.description }}</textarea>
+          <p class="field-hint">Please remove personal data from devices before handing them over.</p>
+          <p class="field-error" id="description-error" data-error-for="description">{{ errors.description or '' }}</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Save registration</button>
+        <a class="btn btn--ghost" href="{{ url_for('collection_centres') }}">Browse centres first</a>
+      </div>
+    </form>
+
+    <aside class="form-aside">
+      <div class="card aside-card">
+        <h2>Before you hand it over</h2>
+        <ul class="tick-list">
+          <li>Back up photos and files you want to keep.</li>
+          <li>Sign out of accounts and remove memory cards.</li>
+          <li>Keep batteries separate if they are swollen or damaged.</li>
+          <li>Bundle chargers and cables with the matching device.</li>
+        </ul>
+      </div>
+      <div class="card aside-card aside-card--muted">
+        <h2>Accepted categories</h2>
+        <div class="chip-row">
+          {% for category in categories %}
+            <span class="chip">{{ category.name }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

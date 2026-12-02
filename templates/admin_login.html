@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin Sign In{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="card login-card">
+      <p class="eyebrow">Administrator area</p>
+      <h1>Admin sign in</h1>
+      <p class="page-lead">
+        This area is separate from the public pages. It lets the coordinator
+        review entries and update pickup statuses.
+      </p>
+      <div class="notice notice--info">
+        This is a classroom demo gate, not real authentication. The default
+        passcode is <code>ecotrack-admin</code> and can be changed with the
+        <code>ECOTRACK_ADMIN_PASSCODE</code> environment variable.
+      </div>
+
+      <form method="post" action="{{ url_for('admin_login') }}" data-validate>
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <div class="field">
+          <label for="passcode">Admin passcode</label>
+          <input type="password" id="passcode" name="passcode" required
+                 autocomplete="current-password" autofocus
+                 class="{{ 'is-invalid' if error else '' }}"
+                 aria-describedby="passcode-error">
+          <p class="field-error" id="passcode-error" data-error-for="passcode">{{ error or '' }}</p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+      </form>
+      <p class="login-back"><a href="{{ url_for('home') }}">&larr; Back to EcoTrack</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

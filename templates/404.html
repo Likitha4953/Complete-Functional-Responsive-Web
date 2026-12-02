@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="empty-state">
+      <p class="eyebrow">Error 404</p>
+      <h1>That page could not be found</h1>
+      <p>The link may be old or mistyped. Use one of the options below to continue.</p>
+      <div class="empty-actions">
+        <a class="btn btn--primary" href="{{ url_for('home') }}">Back to home</a>
+        <a class="btn btn--ghost" href="{{ url_for('track_request') }}">Track a request</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

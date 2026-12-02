@@ -1,0 +1,28 @@
+# Render Blueprint for EcoTrack.
+#
+# To deploy:
+#   1. Push this folder to a GitHub repository (public or private).
+#   2. In Render choose New > Blueprint and pick that repository.
+#   3. Render reads this file, creates the web service, and asks for
+#      ECOTRACK_ADMIN_PASSCODE (keep the default "ecotrack-admin" or change it).
+#
+# ECOTRACK_SECRET is generated automatically by Render.
+# Note: free instances have an ephemeral disk, so ecotrack.db (including the
+# demo centres) is recreated on every deploy, restart or wake-up. See README.md
+# section "Deploying to the internet" for a persistent-disk variant.
+
+services:
+  - type: web
+    name: ecotrack
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: ECOTRACK_SECRET
+        generateValue: true
+      - key: ECOTRACK_ADMIN_PASSCODE
+        sync: false

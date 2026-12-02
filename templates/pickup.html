@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Request Pickup{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Step 2 of 3</p>
+    <h1>Request a pickup</h1>
+    <p class="page-lead">
+      Choose one of your registered entries, optionally pick the centre you
+      would like to use, and submit the request. You will get a unique request
+      ID that you can track later.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container form-layout">
+    <form class="card form-card" method="post" action="{{ url_for('request_pickup') }}" novalidate data-validate>
+      <div class="form-grid form-grid--single">
+        <div class="field">
+          <label for="registration_id">Registered e-waste entry</label>
+          <select id="registration_id" name="registration_id" required
+                  aria-describedby="registration_id-error"
+                  class="{{ 'is-invalid' if errors.registration_id else '' }}">
+            <option value="">Select a registered entry</option>
+            {% for entry in registrations %}
+              <option value="{{ entry.id }}"
+                {{ 'selected' if form.registration_id == entry.id|string else '' }}>
+                #{{ entry.id }} &middot; {{ entry.device_name }} ({{ entry.category }}, qty {{ entry.quantity }}) &middot; {{ entry.owner }}
+              </option>
+            {% endfor %}
+          </select>
+          <p class="field-hint">
+            Your entry is not listed? <a href="{{ url_for('register_ewaste') }}">Register the device first</a>.
+          </p>
+          <p class="field-error" id="registration_id-error" data-error-for="registration_id">{{ errors.registration_id or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="centre_id">Preferred collection centre <span class="optional">(optional)</span></label>
+          <select id="centre_id" name="centre_id"
+                  aria-describedby="centre_id-error"
+                  class="{{ 'is-invalid' if errors.centre_id else '' }}">
+            <option value="">No preference</option>
+            {% for centre in centres %}
+              <option value="{{ centre.id }}"
+                {{ 'selected' if form.centre_id == centre.id|string else '' }}>
+                {{ centre.name }} &middot; {{ centre.address }}
+              </option>
+            {% endfor %}
+          </select>
+          <p class="field-hint">
+            Compare options in the <a href="{{ url_for('collection_centres') }}">centre directory</a>.
+          </p>
+          <p class="field-error" id="centre_id-error" data-error-for="centre_id">{{ errors.centre_id or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="preferred_date">Preferred pickup date <span class="optional">(optional)</span></label>
+          <input type="date" id="preferred_date" name="preferred_date"
+                 value="{{ form.preferred_date }}" min="{{ min_date }}"
+                 aria-describedby="preferred_date-error"
+                 class="{{ 'is-invalid' if errors.preferred_date else '' }}">
+          <p class="field-hint">Today or a later date. The admin confirms the final slot.</p>
+          <p class="field-error" id="preferred_date-error" data-error-for="preferred_date">{{ errors.preferred_date or '' }}</p>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes for the coordinator <span class="optional">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="3" maxlength="300"
+                    placeholder="Gate timings, floor number, fragile item, need a call before arrival..."
+                    aria-describedby="notes-error"
+                    class="{{ 'is-invalid' if errors.notes else '' }}">{{ form.notes }}</textarea>
+          <p class="field-error" id="notes-error" data-error-for="notes">{{ errors.notes or '' }}</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Submit pickup request</button>
+        <a class="btn btn--ghost" href="{{ url_for('track_request') }}">I already have an ID</a>
+      </div>
+    </form>
+
+    <aside class="form-aside">
+      <div class="card aside-card">
+        <h2>What happens next</h2>
+        <ol class="numbered-list">
+          <li>The request is saved with status <strong>Pending</strong>.</li>
+          <li>An administrator reviews it and marks it <strong>Approved</strong>.</li>
+          <li>After the handover it is marked <strong>Collected</strong>.</li>
+        </ol>
+        <p class="aside-note">Keep your request ID safe. It is the only key needed on the tracking page.</p>
+      </div>
+      <div class="card aside-card aside-card--muted">
+        <h2>Recent demo entries</h2>
+        <ul class="mini-list">
+          {% for entry in registrations[:3] %}
+            <li>
+              <strong>{{ entry.device_name }}</strong>
+              <span>{{ entry.category }} &middot; qty {{ entry.quantity }}</span>
+            </li>
+          {% else %}
+            <li><span>No entries yet. Register a device to begin.</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+# Local virtual environment (recreate with pip install -r requirements.txt)
+.venv/
+venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Generated SQLite database (created automatically on first start)
+ecotrack.db
+*.db-journal

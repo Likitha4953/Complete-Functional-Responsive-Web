@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container page-head-row">
+    <div>
+      <p class="eyebrow">Administrator area</p>
+      <h1>Admin dashboard</h1>
+      <p class="page-lead">
+        Review every registration, every pickup request and move requests
+        through the collection workflow.
+      </p>
+    </div>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <button class="btn btn--ghost" type="submit">Sign out</button>
+    </form>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="stat-grid stat-grid--admin">
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_entries }}</span>
+        <span class="stat-label">E-waste entries</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_devices }}</span>
+        <span class="stat-label">Devices registered</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_requests }}</span>
+        <span class="stat-label">Pickup requests</span>
+      </article>
+      <article class="stat-card stat-card--warn">
+        <span class="stat-value">{{ stats.pending }}</span>
+        <span class="stat-label">Pending</span>
+      </article>
+      <article class="stat-card stat-card--info">
+        <span class="stat-value">{{ stats.approved }}</span>
+        <span class="stat-label">Approved</span>
+      </article>
+      <article class="stat-card stat-card--accent">
+        <span class="stat-value">{{ stats.collected }}</span>
+        <span class="stat-label">Collected requests</span>
+      </article>
+    </div>
+
+    <section class="admin-section">
+      <div class="admin-section-head">
+        <h2>Pickup requests</h2>
+        <form class="inline-filter" method="get" action="{{ url_for('admin_dashboard') }}">
+          <label class="sr-only" for="status">Filter by status</label>
+          <select id="status" name="status" data-autosubmit>
+            <option value="all" {{ 'selected' if status == 'all' else '' }}>All statuses</option>
+            {% for option in statuses %}
+              <option value="{{ option }}" {{ 'selected' if status == option else '' }}>{{ option }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button class="btn btn--ghost btn--sm" type="submit">Apply</button></noscript>
+        </form>
+      </div>
+
+      {% if requests %}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Request ID</th>
+                <th scope="col">Device</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Centre</th>
+                <th scope="col">Requested</th>
+                <th scope="col">Status</th>
+                <th scope="col">Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in requests %}
+                <tr>
+                  <td>
+                    <a class="table-code" href="{{ url_for('track_request', code=item.request_code) }}">{{ item.request_code }}</a>
+                  </td>
+                  <td>
+                    <span class="table-strong">{{ item.device_name }}</span>
+                    <span class="table-sub">{{ item.category }} &middot; qty {{ item.quantity }}</span>
+                  </td>
+                  <td>
+                    <span class="table-strong">{{ item.owner }}</span>
+                  </td>
+                  <td>{{ item.centre_name or 'Not assigned' }}</td>
+                  <td>{{ item.created_at|datefmt }}</td>
+                  <td><span class="badge badge--{{ item.status|lower }}">{{ item.status }}</span></td>
+                  <td>
+                    <form class="status-form" method="post"
+                          action="{{ url_for('admin_update_status', request_id=item.id) }}">
+                      <input type="hidden" name="return_status" value="{{ status }}">
+                      <label class="sr-only" for="status-{{ item.id }}">New status for {{ item.request_code }}</label>
+                      <select id="status-{{ item.id }}" name="status">
+                        {% for option in statuses %}
+                          <option value="{{ option }}" {{ 'selected' if item.status == option else '' }}>{{ option }}</option>
+                        {% endfor %}
+                      </select>
+                      <button class="btn btn--primary btn--sm" type="submit">Save</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state empty-state--sm">
+          <h3>No pickup requests {{ 'with that status' if status != 'all' else 'yet' }}</h3>
+          <p>Requests appear here as soon as users submit them.</p>
+          {% if status != 'all' %}
+            <a class="btn btn--ghost btn--sm" href="{{ url_for('admin_dashboard') }}">Show all</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="admin-section">
+      <div class="admin-section-head">
+        <h2>All e-waste registrations</h2>
+        <span class="muted-text">{{ registrations|length }} entries</span>
+      </div>
+
+      {% if registrations %}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Device</th>
+                <th scope="col">Category</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Pickup location</th>
+                <th scope="col">Registered</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in registrations %}
+                <tr>
+                  <td>{{ entry.id }}</td>
+                  <td>
+                    <span class="table-strong">{{ entry.device_name }}</span>
+                    {% if entry.description %}
+                      <span class="table-sub">{{ entry.description }}</span>
+                    {% endif %}
+                  </td>
+                  <td>{{ entry.category }}</td>
+                  <td>{{ entry.quantity }}</td>
+                  <td>
+                    <span class="table-strong">{{ entry.owner }}</span>
+                    <span class="table-sub">{{ entry.email }}</span>
+                  </td>
+                  <td>{{ entry.pickup_location }}</td>
+                  <td>{{ entry.created_at|datefmt }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state empty-state--sm">
+          <h3>No registrations yet</h3>
+          <p>Ask a user to register their first device on the public form.</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

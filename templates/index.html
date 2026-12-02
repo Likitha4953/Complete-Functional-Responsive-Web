@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">College environmental studies project</p>
+      <h1>Give your old electronics a <span class="highlight">second life</span>.</h1>
+      <p class="hero-lead">
+        Every year millions of phones, laptops and batteries are thrown away with
+        household rubbish. EcoTrack helps you register unused devices, find a
+        collection centre, request a pickup and follow the request until it is
+        collected.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="{{ url_for('register_ewaste') }}">
+          Register e-waste
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--ghost" href="{{ url_for('collection_centres') }}">
+          Find collection centres
+        </a>
+      </div>
+      <ul class="hero-points">
+        <li>Free to use</li>
+        <li>No account needed</li>
+        <li>Trackable request ID</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <figure class="hero-card">
+        <img src="{{ url_for('static', filename='img/hero.jpg') }}"
+             alt="Illustration of green recycling bins holding old phones, laptops and batteries"
+             width="1184" height="880" loading="eager">
+        <figcaption>Sorted, recorded and sent for responsible recycling.</figcaption>
+      </figure>
+      <div class="hero-float">
+        <span class="hero-float-value">{{ stats.total_devices }}</span>
+        <span class="hero-float-label">devices registered so far</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="stat-grid">
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_entries }}</span>
+        <span class="stat-label">Registered e-waste entries</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_devices }}</span>
+        <span class="stat-label">Devices recorded</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value">{{ stats.total_requests }}</span>
+        <span class="stat-label">Pickup requests</span>
+      </article>
+      <article class="stat-card stat-card--accent">
+        <span class="stat-value">{{ stats.collected_devices }}</span>
+        <span class="stat-label">Devices collected</span>
+      </article>
+    </div>
+    <p class="stats-note">
+      Live counts from the EcoTrack database. Sample centres are for
+      demonstration only.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">What the platform does</p>
+      <h2>Everything you need for a clean handover</h2>
+      <p class="section-lead">
+        Four simple steps, one clear record of where your device went.
+      </p>
+    </header>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 17h.01"/><path d="M9 7h6"/>
+          </svg>
+        </span>
+        <h3>Register your e-waste</h3>
+        <p>Tell us the device, category, quantity and where it is kept. The entry is stored in the database immediately.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/>
+          </svg>
+        </span>
+        <h3>Find a collection centre</h3>
+        <p>Search the centre directory and filter by the kind of waste you have, so you only see relevant options.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16V7a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9"/><path d="M14 10h4l3 3v3h-3"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>
+          </svg>
+        </span>
+        <h3>Request a pickup</h3>
+        <p>Choose a registered entry, add a preferred date and an optional centre. We create a unique request ID for you.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+          </svg>
+        </span>
+        <h3>Track the collection</h3>
+        <p>Enter your request ID to see the device details and whether the request is Pending, Approved or Collected.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/>
+          </svg>
+        </span>
+        <h3>See the impact</h3>
+        <p>Dashboard cards show how many entries, pickups and collected devices the community has recorded.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+          </svg>
+        </span>
+        <h3>Admin keeps it moving</h3>
+        <p>A separate admin area lets the coordinator review every entry, every request and update collection statuses.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From cupboard to collection in four steps</h2>
+    </header>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-number">1</span>
+        <h3>Register</h3>
+        <p>Add the device name, category, quantity and pickup location.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">2</span>
+        <h3>Choose a centre</h3>
+        <p>Filter the centre directory by the waste category you registered.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">3</span>
+        <h3>Request a pickup</h3>
+        <p>Submit the form and note the generated request ID.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">4</span>
+        <h3>Track and collect</h3>
+        <p>Follow the status until the administrator marks it Collected.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="split-copy">
+      <p class="eyebrow">Why it matters</p>
+      <h2>Small actions, measurable environmental benefits</h2>
+      <p class="section-lead">
+        E-waste is not ordinary rubbish. Discarded devices leak heavy metals
+        and chemicals into soil and groundwater, while still holding metals and
+        materials that can be recovered and reused.
+      </p>
+      <ul class="check-list">
+        <li>Reduces improper disposal of electronic waste in household bins.</li>
+        <li>Encourages responsible recycling through verified channels.</li>
+        <li>Helps prevent soil and water contamination from leaking batteries.</li>
+        <li>Promotes recovery and reuse of valuable metals and components.</li>
+        <li>Creates awareness about safe e-waste management in the community.</li>
+      </ul>
+    </div>
+    <aside class="impact-card">
+      <h3>What responsible disposal protects</h3>
+      <dl class="impact-list">
+        <div>
+          <dt>Soil</dt>
+          <dd>Keeps lead, mercury and cadmium out of the ground.</dd>
+        </div>
+        <div>
+          <dt>Water</dt>
+          <dd>Stops chemicals from seeping into groundwater.</dd>
+        </div>
+        <div>
+          <dt>Materials</dt>
+          <dd>Recovers copper, aluminium, glass and plastics.</dd>
+        </div>
+        <div>
+          <dt>Health</dt>
+          <dd>Reduces exposure for waste workers and neighbours.</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+{% if centres %}
+<section class="section section--tinted">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">Sample directory</p>
+        <h2>A few collection centres</h2>
+      </div>
+      <a class="link-arrow" href="{{ url_for('collection_centres') }}">View all centres &rarr;</a>
+    </div>
+    <div class="centre-grid centre-grid--compact">
+      {% for centre in centres %}
+        <article class="centre-card">
+          <div class="centre-card-head">
+            <h3>{{ centre.name }}</h3>
+            <span class="badge badge--demo">Demo data</span>
+          </div>
+          <p class="centre-address">{{ centre.address }}</p>
+          <p class="centre-meta">
+            <span>{{ centre.contact_number }}</span>
+            <span>{{ centre.opening_hours }}</span>
+          </p>
+          <p class="centre-cats">Accepts {{ centre.category_count }} categories</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to clear out that drawer of old chargers?</h2>
+      <p>Register the items now. It takes less than a minute and you can track the request afterwards.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--primary" href="{{ url_for('register_ewaste') }}">Start registration</a>
+      <a class="btn btn--outline" href="{{ url_for('track_request') }}">Track a request</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

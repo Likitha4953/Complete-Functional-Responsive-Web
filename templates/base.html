@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EcoTrack{% endblock %} · EcoTrack</title>
+  <meta name="description" content="EcoTrack helps you register e-waste, find collection centres, request pickups and track responsible recycling.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="EcoTrack home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" role="presentation">
+            <path d="M27 5c0 12.5-6.3 19.5-16.6 19.5H5C5 12.2 12.1 5 21.6 5H27Z" fill="#34d399"/>
+            <path d="M8.5 26.5C10.7 19.9 15 14.8 21 12" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          Eco<span>Track</span>
+          <small>Smart e-waste disposal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}" class="{{ 'is-active' if active == 'home' else '' }}">Home</a>
+        <a href="{{ url_for('register_ewaste') }}" class="{{ 'is-active' if active == 'register' else '' }}">Register E-Waste</a>
+        <a href="{{ url_for('collection_centres') }}" class="{{ 'is-active' if active == 'centres' else '' }}">Collection Centres</a>
+        <a href="{{ url_for('request_pickup') }}" class="{{ 'is-active' if active == 'pickup' else '' }}">Request Pickup</a>
+        <a href="{{ url_for('track_request') }}" class="{{ 'is-active' if active == 'track' else '' }}">Track Request</a>
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-admin {{ 'is-active' if active == 'admin' else '' }}">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash--{{ category if category in ['success', 'error', 'info'] else 'info' }}">
+                <span class="flash-icon" aria-hidden="true">
+                  {% if category == 'success' %}&#10003;{% elif category == 'error' %}!{% else %}i{% endif %}
+                </span>
+                <p>{{ message }}</p>
+                <button type="button" class="flash-close" aria-label="Dismiss message">&times;</button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand--footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" role="presentation">
+              <path d="M27 5c0 12.5-6.3 19.5-16.6 19.5H5C5 12.2 12.1 5 21.6 5H27Z" fill="#6ee7b7"/>
+              <path d="M8.5 26.5C10.7 19.9 15 14.8 21 12" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">Eco<span>Track</span><small>Smart e-waste disposal</small></span>
+        </div>
+        <p class="footer-note">
+          A college environmental studies project that makes responsible
+          e-waste disposal easy to understand and easy to act on.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Take action</h3>
+        <a href="{{ url_for('register_ewaste') }}">Register e-waste</a>
+        <a href="{{ url_for('collection_centres') }}">Find a centre</a>
+        <a href="{{ url_for('request_pickup') }}">Request a pickup</a>
+        <a href="{{ url_for('track_request') }}">Track a request</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Please note</h3>
+        <p class="footer-small">
+          Collection centres shown in this demo are fictional sample records.
+          They are not verified addresses or officially authorised facilities.
+        </p>
+        <p class="footer-small">
+          For real disposal, check with your local municipal authority.
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> EcoTrack. Built for learning, not for profit.</p>
+      <p>Reduce &middot; Reuse &middot; Recycle responsibly</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Collection Centres{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Directory</p>
+    <h1>Collection centres</h1>
+    <p class="page-lead">
+      Browse centres and filter by the category of waste you registered.
+      Select one when you submit a pickup request.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="notice notice--warning">
+      <strong>Demonstration data.</strong>
+      These centres are fictional sample records created for this project. They
+      are not verified locations and are not officially authorised facilities.
+      For real disposal, contact your local municipal authority.
+    </div>
+
+    <form class="filter-bar card" method="get" action="{{ url_for('collection_centres') }}" role="search">
+      <div class="field">
+        <label for="q">Search by name or address</label>
+        <input type="search" id="q" name="q" value="{{ q }}"
+               placeholder="e.g. Pune, Battery, Campus" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="category">Accepts category</label>
+        <select id="category" name="category">
+          <option value="all" {{ 'selected' if category == 'all' else '' }}>All categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.id }}" {{ 'selected' if category == cat.id|string else '' }}>
+              {{ cat.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn--primary" type="submit">Filter</button>
+        <a class="btn btn--ghost" href="{{ url_for('collection_centres') }}">Reset</a>
+      </div>
+    </form>
+
+    <p class="result-count" role="status">
+      Showing <strong>{{ centres|length }}</strong> of {{ total }} sample centres
+      {% if q %}matching &ldquo;{{ q }}&rdquo;{% endif %}
+    </p>
+
+    {% if centres %}
+      <div class="centre-grid">
+        {% for centre in centres %}
+          <article class="centre-card">
+            <div class="centre-card-head">
+              <h2>{{ centre.name }}</h2>
+              <span class="badge badge--demo">Demo data</span>
+            </div>
+            <p class="centre-address">{{ centre.address }}</p>
+            <dl class="centre-details">
+              <div>
+                <dt>Contact</dt>
+                <dd>{{ centre.contact_number }}</dd>
+              </div>
+              <div>
+                <dt>Open</dt>
+                <dd>{{ centre.opening_hours }}</dd>
+              </div>
+            </dl>
+            <p class="centre-cats-label">Accepts</p>
+            <div class="chip-row">
+              {% for name in centre.categories %}
+                <span class="chip chip--sm">{{ name }}</span>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>No centres matched that filter</h2>
+        <p>Try a different keyword, or reset the filters to see all sample centres.</p>
+        <a class="btn btn--primary" href="{{ url_for('collection_centres') }}">Show all centres</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
